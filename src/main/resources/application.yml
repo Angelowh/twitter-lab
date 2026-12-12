@@ -1,0 +1,39 @@
+spring:
+    application:
+        name: twitter-lab
+    datasource:
+        url: jdbc:postgresql://localhost:5432/twitterlab
+        username: postgres
+        password: postgres
+        hikari:
+            maximum-pool-size: 20
+    data:
+        redis:
+          host: localhost
+          port: 6379
+    flyway:
+        enabled: true
+    threads:
+        virtual:
+            enabled: true
+
+management:
+    endpoints:
+        web:
+            exposure:
+                include: health, prometheus, info
+    endpoint:
+        health:
+            probes:
+                enabled: true
+    metrics:
+        distribution:
+            percentiles-histogram:
+                http.server.requests: true
+
+timeline:
+    strategy: join-on-read
+    page-size: 50
+    max-size: 800
+    fanout-async: false
+    celebrity-threshold: 1000
